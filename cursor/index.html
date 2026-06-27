@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reusable Pricing Cards</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 40px;
+  }
+
+  .pricing {
+    width: 300px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .price {
+    color: green;
+    font-size: 20px;
+    margin: 10px 0;
+  }
+
+  .features {
+    list-style: none;
+    padding: 0;
+  }
+
+  .features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+  }
+  .features li:hover {
+  transform: translateX(10px) scale(1.02);
+  background-color: #f3f4f6;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+  .btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: blue;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background: darkblue;
+  }
+</style>
+</head>
+
+<body>
+
+<template id="pricing-template">
+  <div class="pricing">
+    <h2 class="title"></h2>
+    <p class="price"></p>
+
+    <ul class="features"></ul>
+
+    <button class="btn">Start Trial</button>
+  </div>
+</template>
+
+<script>
+const plans = [
+  {
+    title: "Basic Plan",
+    price: "$9.99 / month",
+    features: [
+      "1 GB Storage",
+      "Basic Support",
+      "All Core Features"
+    ]
+  },
+  {
+    title: "Pro Plan",
+    price: "$19.99 / month",
+    features: [
+      "10 GB Storage",
+      "Priority Support",
+      "Advanced Features"
+    ]
+  },
+  {
+    title: "Enterprise",
+    price: "$49.99 / month",
+    features: [
+      "Unlimited Storage",
+      "24/7 Support",
+      "All Premium Features"
+    ]
+  }
+];
+
+const template = document.getElementById("pricing-template");
+
+plans.forEach(plan => {
+  const card = template.content.cloneNode(true);
+
+  card.querySelector(".title").textContent = plan.title;
+  card.querySelector(".price").textContent = plan.price;
+
+  const featureList = card.querySelector(".features");
+
+  plan.features.forEach(feature => {
+    const li = document.createElement("li");
+    li.textContent = feature;
+    featureList.appendChild(li);
+  });
+
+  document.body.appendChild(card);
+});
+</script>
+
+</body>
+</html>
